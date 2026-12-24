@@ -47,8 +47,7 @@ impl Map {
         let mut tiles = Vec::with_capacity(tile_count);
         let mut mini_tiles = vec![MiniTile { flags: 0 }; mini_width * mini_height];
 
-        for i in 0..tile_count {
-            let tile_id = terrain.tile_ids[i];
+        for (i, &tile_id) in terrain.tile_ids[..tile_count].iter().enumerate() {
             let (tile, tile_minis) = compute_tile(tile_id, tileset_data);
 
             // Place mini-tiles into the flat mini-tile grid.
