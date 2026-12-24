@@ -1,10 +1,15 @@
 🇺🇸 [English](README.md)
 
-<div align="center">
+<p align="center">
+  <a href="https://broodwar.live/ko/replays/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="bw-engine: Rust 또는 브라우저에서 리플레이 읽기" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
-<h1 align="center">
-  bw-engine
-</h1>
+<div align="center">
 
 <p align="center">
   <em>StarCraft: Brood War 리플레이 파서 및 웹용 게임 엔진.</em><br>
@@ -39,6 +44,10 @@ StarCraft: Brood War `.rep` 파일을 파싱하고 WebAssembly용으로 BW 게�
 > **프로젝트 상태:** 리플레이 파서(`replay-core` 및 WASM/NIF 바인딩)가 우선순위입니다. `bw-engine`의 게임 시뮬레이션은 **실험적이며 동결**되어 있고 `sim` cargo 기능 뒤에 있습니다. 파서 전용 WASM은 `--no-default-features`로 빌드합니다. 출처는 [NOTICE](NOTICE)를 참고하세요.
 
 **파싱에는 게임 데이터 파일이 필요하지 않습니다.** 파서는 모든 리플레이에서 플레이어 정보, 커맨드, 빌드 오더, APM을 추출합니다. 시뮬레이션 엔진은 BW의 `.dat` 파일이 제공되면 이동 물리, 경로 탐색, 전투, 전장의 안개를 추가합니다.
+
+<p align="center">
+  <a href="https://broodwar.live/ko/replays/"><img src=".github/assets/build-orders.png" alt="broodwar.live 리플레이 분석기가 읽은 두 선수의 빌드 오더" width="760"></a>
+</p>
 
 ## 빠른 시작
 
