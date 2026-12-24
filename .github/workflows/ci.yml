@@ -68,6 +68,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # rust-cache restores this folder without its samples, and Criterion
+          # then prints errors into the results.
+          rm -rf target/criterion
           cargo bench -p replay-core -p bw-engine --bench parsing --bench simulation -- --output-format bencher | tee bench-output.txt
       - name: Restore previous results
         uses: actions/cache/restore@v5
