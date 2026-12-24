@@ -62,18 +62,34 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Run benchmarks
-        run: cargo bench -- --output-format bencher | tee bench-output.txt
-      - name: Store benchmark result
+        # Name the Criterion benches: a plain `cargo bench` also runs the unit
+        # test harness, which rejects --output-format. pipefail stops `tee`
+        # from hiding a failure.
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo bench -p replay-core -p bw-engine --bench parsing --bench simulation -- --output-format bencher | tee bench-output.txt
+      - name: Restore previous results
+        uses: actions/cache/restore@v5
+        with:
+          path: bench-data
+          key: bench-data-${{ github.run_id }}
+          restore-keys: bench-data-
+      - name: Compare with previous results
         uses: benchmark-action/github-action-benchmark@v1
         with:
           name: bw-engine Benchmarks
           tool: cargo
           output-file-path: bench-output.txt
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          auto-push: true
+          external-data-json-path: bench-data/results.json
           alert-threshold: "130%"
-          comment-on-alert: true
+          summary-always: true
           fail-on-alert: false
+      - name: Save results for the next run
+        uses: actions/cache/save@v5
+        with:
+          path: bench-data
+          key: bench-data-${{ github.run_id }}
 
   bench-check:
     name: Benchmarks (compile check)
