@@ -1,10 +1,15 @@
 🇰🇷 [한국어](README.ko.md)
 
-<div align="center">
+<p align="center">
+  <a href="https://broodwar.live/replays/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+      <img alt="bw-engine: read a replay in Rust or in the browser" src=".github/assets/banner-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
-<h1 align="center">
-  bw-engine
-</h1>
+<div align="center">
 
 <p align="center">
   <em>StarCraft: Brood War replay parser and game engine for the web.</em><br>
@@ -43,6 +48,10 @@ A Rust workspace that parses StarCraft: Brood War `.rep` files and selectively r
 > cargo feature. See [NOTICE](NOTICE) for its provenance.
 
 **No game data files needed for parsing.** The parser extracts player info, commands, build orders, and APM from any replay. The simulation engine adds movement physics, pathfinding, combat, and fog of war when provided with BW's `.dat` files.
+
+<p align="center">
+  <a href="https://broodwar.live/replays/"><img src=".github/assets/build-orders.png" alt="Build orders of both players, read from a replay by the analyzer on broodwar.live" width="760"></a>
+</p>
 
 ## Quick Start
 
